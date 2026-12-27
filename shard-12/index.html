@@ -238,4 +238,8 @@ $('printcard').onclick=()=>{let a=document.createElement('a');a.href=URL.createO
 $('work').onclick=()=>{ $('oracle').hidden=true;$('studio').hidden=false;$('ask').value=$('query').value;invalidate();suggest();window.scrollTo(0,0)};
 $('returnread').onclick=()=>{$('oracle').hidden=false;$('studio').hidden=true;window.scrollTo(0,0)};
 oracle();
+$('work').click();
+spin=!paused;
+switchView(true);
+update();
 </script></html>

@@ -229,7 +229,7 @@ function oracle(){
  portrait='<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 900 900"><rect width="900" height="900" fill="#030915"/>'+art+txt(450,747,title,43)+txt(450,798,fortune,23,'#e3f7ff')+txt(450,860,'E I D O M A N C Y    ✦    X I I',14,'#89dcd8')+'</svg>';
  let trail=[[450,0],...loc.flatMap((p,i)=>[p,pts[i]]),O],d='M'+trail.map(fmt).join(' L');
 let ball='<g><circle r="23" fill="url(#sun)"/><circle r="5" fill="#fffde8"/><animateMotion dur="4.8s" fill="freeze" path="'+d+'"/></g>';
-$('card').innerHTML=matchMedia('(prefers-reduced-motion: reduce)').matches?portrait:portrait.replace('</svg>','<path d="'+d+'" fill="none" stroke="#fff4cc" stroke-width="2" opacity=".65" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="4.8s" fill="freeze"/><animate attributeName="opacity" begin="4.8s" dur="1s" to="0" fill="freeze"/></path>'+ball+'</svg>');$('spread').hidden=false;
+const cardSvg=matchMedia('(prefers-reduced-motion: reduce)').matches?portrait:portrait.replace('</svg>','<path d="'+d+'" fill="none" stroke="#fff4cc" stroke-width="2" opacity=".65" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="4.8s" fill="freeze"/><animate attributeName="opacity" begin="4.8s" dur="1s" to="0" fill="freeze"/></path>'+ball+'</svg>');$('card').innerHTML=cardSvg.replace(/(id="|url\(#)(bg|sun|ice|amethyst|g\d+)(?=["\)])/g,'$1card-$2');$('spread').hidden=false;
 }
 $('query').value=sampleQ;$('readnow').onclick=oracle;
 $('query').oninput=()=>{$('spread').hidden=true};
